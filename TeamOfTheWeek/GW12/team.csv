@@ -1,0 +1,16 @@
+season,gameweek,position,position_rank,player_code,player_id,first_name,second_name,web_name,team_code,club,points,minutes,goals_scored,assists,clean_sheets,bonus
+2026-2027,12,Goalkeeper,1,470551,567,Lukás,Hornícek,Horníček,4,NEW,11,90.0,0.0,0.0,1.0,3.0
+2026-2027,12,Goalkeeper,2,200720,82,Caoimhín,Kelleher,Kelleher,94,BRE,7,90.0,0.0,0.0,1.0,0.0
+2026-2027,12,Defender,1,191866,87,Kristoffer,Ajer,Ajer,94,BRE,14,90.0,1.0,0.0,1.0,0.0
+2026-2027,12,Defender,2,122798,502,Andrew,Robertson,Robertson,6,TOT,11,90.0,0.0,1.0,1.0,2.0
+2026-2027,12,Defender,3,243526,331,Gabriel,Gudmundsson,Gudmundsson,2,LEE,11,82.0,0.0,1.0,1.0,2.0
+2026-2027,12,Defender,4,487838,449,Lewis,Hall,Hall,4,NEW,10,90.0,0.0,0.0,1.0,2.0
+2026-2027,12,Defender,5,455084,305,Leif,Davis,Davis,40,IPS,9,90.0,1.0,0.0,0.0,0.0
+2026-2027,12,Midfielder,1,180135,339,Sean,Longstaff,Longstaff,2,LEE,19,69.0,2.0,1.0,1.0,3.0
+2026-2027,12,Midfielder,2,172780,515,James,Maddison,Maddison,6,TOT,16,70.0,2.0,0.0,1.0,3.0
+2026-2027,12,Midfielder,3,533463,95,Dango,Ouattara,O.Dango,94,BRE,14,86.0,0.0,3.0,1.0,2.0
+2026-2027,12,Midfielder,4,222531,480,Morgan,Gibbs-White,Gibbs-White,17,NFO,13,90.0,2.0,0.0,0.0,1.0
+2026-2027,12,Midfielder,5,243413,290,Regan,Slater,Slater,88,HUL,13,86.0,1.0,1.0,1.0,2.0
+2026-2027,12,Forward,1,75115,108,Callum,Wilson,Wilson,94,BRE,12,52.0,2.0,0.0,0.0,3.0
+2026-2027,12,Forward,2,169432,295,Oli,McBurnie,McBurnie,88,HUL,12,83.0,1.0,1.0,1.0,3.0
+2026-2027,12,Forward,3,503037,170,Emmanuel,Emegha,Emegha,8,CHE,12,45.0,2.0,0.0,0.0,3.0
