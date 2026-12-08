@@ -1,0 +1,16 @@
+season,gameweek,position,position_rank,player_code,player_id,first_name,second_name,web_name,team_code,club,points,minutes,goals_scored,assists,clean_sheets,bonus
+2026-2027,14,Goalkeeper,1,473284,572,Konstantinos,Tzolakis,Tzolakis,88,HUL,11,90.0,0.0,0.0,1.0,3.0
+2026-2027,14,Goalkeeper,2,489639,109,Bart,Verbruggen,Verbruggen,36,BHA,9,90.0,0.0,0.0,1.0,3.0
+2026-2027,14,Defender,1,487676,534,Trai,Hume,Hume,56,SUN,14,90.0,1.0,0.0,1.0,3.0
+2026-2027,14,Defender,2,472769,387,Nico,O'Reilly,O'Reilly,43,MCI,11,76.0,0.0,1.0,1.0,2.0
+2026-2027,14,Defender,3,575476,472,Murillo,Costa dos Santos,Murillo,17,NFO,11,90.0,0.0,0.0,1.0,3.0
+2026-2027,14,Defender,4,226597,4,Gabriel,dos Santos Magalhães,Gabriel,3,ARS,10,90.0,1.0,0.0,0.0,2.0
+2026-2027,14,Defender,5,610799,504,Luka,Vušković,Vuskovic,36,BHA,9,90.0,0.0,0.0,1.0,3.0
+2026-2027,14,Midfielder,1,141746,426,Bruno,Borges Fernandes,B.Fernandes,1,MUN,16,90.0,1.0,2.0,0.0,3.0
+2026-2027,14,Midfielder,2,486672,159,Moisés,Caicedo Corozo,Caicedo,8,CHE,16,90.0,1.0,1.0,1.0,3.0
+2026-2027,14,Midfielder,3,430871,428,Matheus,Santos Carneiro da Cunha,Cunha,1,MUN,14,68.0,2.0,0.0,0.0,2.0
+2026-2027,14,Midfielder,4,488024,211,Yéremy,Pino Santos,Yeremy,31,CRY,12,76.0,1.0,1.0,1.0,2.0
+2026-2027,14,Midfielder,5,215413,236,Kiernan,Dewsbury-Hall,Dewsbury-Hall,11,EVE,10,90.0,1.0,0.0,0.0,3.0
+2026-2027,14,Forward,1,177815,346,Dominic,Calvert-Lewin,Calvert-Lewin,2,LEE,13,90.0,2.0,0.0,0.0,3.0
+2026-2027,14,Forward,2,231747,223,Jean-Philippe,Mateta,Mateta,31,CRY,13,77.0,2.0,0.0,1.0,3.0
+2026-2027,14,Forward,3,502500,106,Igor Thiago,Nascimento Rodrigues,Thiago,94,BRE,9,90.0,1.0,0.0,0.0,3.0
