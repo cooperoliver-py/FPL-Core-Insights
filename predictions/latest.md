@@ -1,8 +1,8 @@
 # FPL predictions: 2026-2027, GW16
 
-Last generated: 2026-12-17 20:43 UTC
+Last generated: 2026-12-18 05:47 UTC
 
-Data commit: `ca90534befd801521d6bd0921b72843cb7f37512`
+Data commit: `48005909c3af046cf5c7397ceb126efefc191ca2`
 
 ## Data freshness
 
