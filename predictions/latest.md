@@ -1,8 +1,8 @@
 # FPL predictions: 2026-2027, GW17
 
-Last generated: 2026-12-20 05:31 UTC
+Last generated: 2026-12-20 14:45 UTC
 
-Data commit: `bf1824cd5dd9288680436a8c0e3b287e64a64ef5`
+Data commit: `e50aa5a45828d1a0b3a2782d5f4fc3cbd3fffc72`
 
 ## Data freshness
 
@@ -83,24 +83,24 @@ Last 5 GW points are recorded current-season FPL totals, oldest to newest. Zero-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rogers | GW11: 5, GW12: 2, GW13: 2, GW14: 3, GW15: 10 | CHE | Midfielder | 5.57 | 5.51 | 4.15 | 4.21 | 4.56 | 19.53 | 2.44 | high | 5-GW avg pts 4.40; mins 90; xGI 0.31; current GWs 15; fixture Elo diff +95 |
 | Haaland | GW12: 9, GW13: 8, GW14: 6, GW15: 6, GW16: 13 | MCI | Forward | 5.45 | 5.45 | 5.80 | 5.45 | 5.82 | 22.29 | 1.40 | high | 5-GW avg pts 8.40; mins 90; xGI 0.95; current GWs 16; fixture Elo diff +163 |
-| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | 5.22 | 5.25 | 6.21 | 4.99 | 5.70 | 21.83 | 2.63 | high | 5-GW avg pts 3.20; mins 90; xGI 0.14; current GWs 15; fixture Elo diff +339 |
-| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | 5.13 | 4.15 | 5.75 | 4.64 | 4.52 | 19.43 | 2.40 | high | 5-GW avg pts 5.60; mins 88; xGI 0.58; current GWs 16; fixture Elo diff +180 |
+| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | 5.21 | 4.17 | 5.91 | 4.69 | 4.51 | 19.69 | 2.43 | high | 5-GW avg pts 5.60; mins 88; xGI 0.58; current GWs 16; fixture Elo diff +180 |
+| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | 5.21 | 5.25 | 6.11 | 4.89 | 5.69 | 21.66 | 2.61 | high | 5-GW avg pts 3.20; mins 90; xGI 0.14; current GWs 15; fixture Elo diff +339 |
 | Neto | GW11: 1, GW12: 9, GW13: 4, GW14: 7, GW15: 9 | CHE | Midfielder | 5.12 | 5.11 | 4.43 | 4.64 | 4.96 | 19.50 | 3.00 | high | 5-GW avg pts 6.00; mins 76; xGI 0.36; current GWs 15; fixture Elo diff +95 |
 | B.Fernandes | GW11: 2, GW12: 4, GW13: 1, GW14: 16, GW15: 3 | MUN | Midfielder | 5.12 | 6.32 | 4.05 | 4.71 | 4.18 | 19.86 | 1.70 | high | 5-GW avg pts 5.20; mins 90; xGI 0.57; current GWs 15; fixture Elo diff +84 |
-| Szoboszlai | GW12: 10, GW13: 2, GW14: 2, GW15: 3, GW16: 2 | LIV | Midfielder | 4.90 | 3.88 | 4.95 | 4.46 | 4.06 | 17.90 | 2.59 | high | 5-GW avg pts 3.80; mins 87; xGI 0.38; current GWs 16; fixture Elo diff +180 |
+| Szoboszlai | GW12: 10, GW13: 2, GW14: 2, GW15: 3, GW16: 2 | LIV | Midfielder | 5.09 | 3.96 | 5.15 | 4.57 | 4.09 | 18.43 | 2.67 | high | 5-GW avg pts 3.80; mins 87; xGI 0.38; current GWs 16; fixture Elo diff +180 |
 | Palmer | GW11: 2, GW12: 2, GW13: 2, GW14: 5, GW15: 7 | CHE | Midfielder | 4.83 | 4.83 | 4.22 | 4.05 | 4.61 | 18.15 | 1.91 | high | 5-GW avg pts 3.60; mins 88; xGI 0.31; current GWs 15; fixture Elo diff +95 |
-| N.Jackson | GW11: 2, GW12: 2, GW13: 2, GW14: 1, GW15: 20 | AVL | Forward | 4.67 | 4.30 | 4.08 | 4.22 | 4.39 | 17.40 | 2.45 | high | 5-GW avg pts 5.40; mins 75; xGI 0.66; current GWs 15; fixture Elo diff +61 |
-| Barcola | GW12: 2, GW13: 7, GW14: -2, GW15: 0, GW16: 5 | LIV | Midfielder | 4.42 | 3.93 | 4.80 | 4.22 | 4.37 | 17.38 | 2.17 | high | 5-GW avg pts 2.40; mins 49; xGI 0.23; current GWs 14; fixture Elo diff +180 |
-| McGinn | GW11: 1, GW12: 1, GW13: 2, GW14: 2, GW15: 6 | AVL | Midfielder | 4.35 | 4.06 | 4.05 | 4.35 | 4.10 | 16.76 | 3.16 | high | 5-GW avg pts 2.40; mins 73; xGI 0.36; current GWs 15; fixture Elo diff +61 |
-| Rice | GW11: 3, GW12: 0, GW13: 1, GW14: 7, GW15: 2 | ARS | Midfielder | 4.33 | 4.37 | 4.67 | 4.19 | 4.67 | 17.73 | 2.40 | high | 5-GW avg pts 2.60; mins 60; xGI 0.25; current GWs 15; fixture Elo diff +339 |
-| Gomez | GW11: 3, GW12: 2, GW13: 3, GW14: 3, GW15: 11 | BHA | Midfielder | 4.25 | 4.27 | 3.90 | 3.86 | 3.83 | 16.21 | 3.24 | high | 5-GW avg pts 4.40; mins 78; xGI 0.50; current GWs 15; fixture Elo diff -1 |
-| Dewsbury-Hall | GW11: 2, GW12: 6, GW13: 1, GW14: 10, GW15: 2 | EVE | Midfielder | 4.18 | 3.03 | 3.94 | 3.47 | 4.56 | 15.23 | 2.27 | high | 5-GW avg pts 4.20; mins 85; xGI 0.34; current GWs 15; fixture Elo diff -14 |
+| N.Jackson | GW11: 2, GW12: 2, GW13: 2, GW14: 1, GW15: 20 | AVL | Forward | 4.67 | 4.30 | 4.09 | 4.23 | 4.39 | 17.41 | 2.45 | high | 5-GW avg pts 5.40; mins 75; xGI 0.66; current GWs 15; fixture Elo diff +61 |
+| Barcola | GW12: 2, GW13: 7, GW14: -2, GW15: 0, GW16: 5 | LIV | Midfielder | 4.44 | 3.95 | 4.84 | 4.29 | 4.36 | 17.48 | 2.18 | high | 5-GW avg pts 2.40; mins 49; xGI 0.23; current GWs 14; fixture Elo diff +180 |
+| McGinn | GW11: 1, GW12: 1, GW13: 2, GW14: 2, GW15: 6 | AVL | Midfielder | 4.35 | 4.06 | 4.06 | 4.36 | 4.10 | 16.76 | 3.16 | high | 5-GW avg pts 2.40; mins 73; xGI 0.36; current GWs 15; fixture Elo diff +61 |
+| Rice | GW11: 3, GW12: 0, GW13: 1, GW14: 7, GW15: 2 | ARS | Midfielder | 4.34 | 4.38 | 4.70 | 4.20 | 4.70 | 17.80 | 2.40 | high | 5-GW avg pts 2.60; mins 60; xGI 0.25; current GWs 15; fixture Elo diff +339 |
+| Gomez | GW11: 3, GW12: 2, GW13: 3, GW14: 3, GW15: 11 | BHA | Midfielder | 4.19 | 4.27 | 3.84 | 3.80 | 3.77 | 16.02 | 3.20 | high | 5-GW avg pts 4.40; mins 78; xGI 0.50; current GWs 15; fixture Elo diff -1 |
+| Dewsbury-Hall | GW11: 2, GW12: 6, GW13: 1, GW14: 10, GW15: 2 | EVE | Midfielder | 4.18 | 3.03 | 3.95 | 3.47 | 4.57 | 15.23 | 2.27 | high | 5-GW avg pts 4.20; mins 85; xGI 0.34; current GWs 15; fixture Elo diff -14 |
 | Groß | GW11: 4, GW12: 2, GW13: 3, GW14: 3, GW15: 10 | BHA | Midfielder | 4.15 | 4.15 | 3.77 | 3.75 | 3.80 | 15.81 | 2.47 | high | 5-GW avg pts 4.40; mins 90; xGI 0.58; current GWs 15; fixture Elo diff -1 |
 | Thiago | GW12: 0, GW13: 0, GW14: 9, GW15: 2, GW16: 5 | BRE | Forward | 4.15 | 4.15 | 3.98 | 2.81 | 3.91 | 15.37 | 1.97 | high | 5-GW avg pts 3.20; mins 52; xGI 0.48; current GWs 16; fixture Elo diff +34 |
 | Hill | GW12: 4, GW13: 8, GW14: 1, GW15: 8, GW16: 5 | BOU | Defender | 4.13 | 4.24 | 3.70 | 3.77 | 4.72 | 16.37 | 2.77 | high | 5-GW avg pts 5.20; mins 90; xGI 0.19; current GWs 16; fixture Elo diff +75 |
+| Ødegaard | GW11: 5, GW12: 1, GW13: 2, GW14: 2, GW15: 15 | ARS | Midfielder | 4.12 | 4.15 | 4.44 | 3.92 | 4.52 | 16.86 | 2.52 | high | 5-GW avg pts 5.00; mins 78; xGI 0.50; current GWs 15; fixture Elo diff +339 |
+| Havertz | GW11: 5, GW12: 8, GW13: 1, GW14: 2, GW15: 6 | ARS | Forward | 4.12 | 4.12 | 4.42 | 4.30 | 4.19 | 16.88 | 2.28 | high | 5-GW avg pts 4.40; mins 65; xGI 0.38; current GWs 15; fixture Elo diff +339 |
 | Mbeumo | GW11: 1, GW12: 1, GW13: 4, GW14: 2, GW15: 6 | MUN | Midfielder | 4.10 | 4.50 | 4.01 | 4.00 | 4.09 | 16.61 | 2.19 | high | 5-GW avg pts 2.80; mins 55; xGI 0.60; current GWs 15; fixture Elo diff +84 |
-| Havertz | GW11: 5, GW12: 8, GW13: 1, GW14: 2, GW15: 6 | ARS | Forward | 4.10 | 4.10 | 4.42 | 4.30 | 4.17 | 16.84 | 2.28 | high | 5-GW avg pts 4.40; mins 65; xGI 0.38; current GWs 15; fixture Elo diff +339 |
-| Ødegaard | GW11: 5, GW12: 1, GW13: 2, GW14: 2, GW15: 15 | ARS | Midfielder | 4.09 | 4.13 | 4.43 | 3.90 | 4.51 | 16.79 | 2.51 | high | 5-GW avg pts 5.00; mins 78; xGI 0.50; current GWs 15; fixture Elo diff +339 |
 
 Raw drivers are descriptive inputs, not SHAP or causal attributions.
 History coverage measures available rows, not calibrated prediction certainty. Missing match records do not prove that a player rested.
@@ -117,21 +117,21 @@ The squad comparison below is affordable with **£0.0m** left in the bank. It ma
 
 | Player | Last 5 GW points | Club | Position | Cost | Weighted score | Starts | Captains | Vice-captains |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | £8.3m | 21.83 | GW17, GW18, GW19, GW20, GW21 | GW19 | GW21 |
+| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | £8.3m | 21.66 | GW17, GW18, GW19, GW20, GW21 | GW19 | GW20, GW21 |
 | Hill | GW12: 4, GW13: 8, GW14: 1, GW15: 8, GW16: 5 | BOU | Defender | £5.9m | 16.37 | GW17, GW18, GW20, GW21 | — | — |
-| Jacquet | GW12: 4, GW13: 4, GW14: 1, GW15: 8, GW16: 3 | LIV | Defender | £5.3m | 16.00 | GW17, GW19, GW20, GW21 | — | — |
+| Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | CHE | Defender | £4.8m | 15.26 | GW17, GW20 | — | — |
 | Muharemović | GW12: 8, GW13: 1, GW14: 4, GW15: 8, GW16: 6 | LEE | Defender | £5.4m | 15.14 | GW18, GW19, GW21 | — | — |
-| O'Nien | GW11: 6, GW12: 3, GW13: 3, GW14: 8, GW15: 8 | SUN | Defender | £3.9m | 14.01 | GW19 | — | — |
-| Haaland | GW12: 9, GW13: 8, GW14: 6, GW15: 6, GW16: 13 | MCI | Forward | £15.9m | 22.29 | GW17, GW18, GW19, GW20, GW21 | GW21 | GW17, GW18, GW19, GW20 |
-| Calvert-Lewin | GW12: 7, GW13: 2, GW14: 13, GW15: 2, GW16: 11 | LEE | Forward | £6.4m | 16.59 | GW17, GW18, GW19, GW20, GW21 | — | — |
-| Kusi-Asare | GW12: 0, GW13: 0, GW14: 0, GW15: 0, GW16: 0 | FUL | Forward | £4.2m | 0.33 | Bench | — | — |
-| Tzolakis | GW12: 1, GW13: 3, GW14: 11, GW15: 10, GW16: 0 | HUL | Goalkeeper | £4.7m | 13.64 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| O'Nien | GW11: 6, GW12: 3, GW13: 3, GW14: 8, GW15: 8 | SUN | Defender | £3.9m | 13.99 | GW19 | — | — |
+| Haaland | GW12: 9, GW13: 8, GW14: 6, GW15: 6, GW16: 13 | MCI | Forward | £15.9m | 22.29 | GW17, GW18, GW19, GW20, GW21 | GW20, GW21 | GW17, GW18 |
+| N.Jackson | GW11: 2, GW12: 2, GW13: 2, GW14: 1, GW15: 20 | AVL | Forward | £7.1m | 17.41 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| Walle Egeli | GW11: 0, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | IPS | Forward | £4.3m | 0.36 | Bench | — | — |
+| A.Becker | GW12: 3, GW13: 2, GW14: 3, GW15: 6, GW16: 3 | LIV | Goalkeeper | £5.5m | 14.24 | GW17, GW18, GW19, GW20, GW21 | — | — |
 | Dubravka | GW12: 0, GW13: 0, GW14: 0, GW15: 0, GW16: 0 | TOT | Goalkeeper | £3.8m | 0.51 | Bench | — | — |
+| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 19.69 | GW17, GW18, GW19, GW20, GW21 | — | GW19 |
 | Rogers | GW11: 5, GW12: 2, GW13: 2, GW14: 3, GW15: 10 | CHE | Midfielder | £8.0m | 19.53 | GW17, GW18, GW19, GW20, GW21 | GW17, GW18 | — |
 | Neto | GW11: 1, GW12: 9, GW13: 4, GW14: 7, GW15: 9 | CHE | Midfielder | £6.5m | 19.50 | GW17, GW18, GW19, GW20, GW21 | — | — |
-| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 19.43 | GW17, GW18, GW19, GW20, GW21 | — | — |
-| Gibbs-White | GW11: 2, GW12: 13, GW13: 8, GW14: 3, GW15: 2 | NFO | Midfielder | £8.0m | 17.65 | GW17, GW18, GW19, GW20 | GW20 | — |
-| McGinn | GW11: 1, GW12: 1, GW13: 2, GW14: 2, GW15: 6 | AVL | Midfielder | £5.3m | 16.76 | GW17, GW18, GW20, GW21 | — | — |
+| Szoboszlai | GW12: 10, GW13: 2, GW14: 2, GW15: 3, GW16: 2 | LIV | Midfielder | £6.9m | 18.43 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| McGinn | GW11: 1, GW12: 1, GW13: 2, GW14: 2, GW15: 6 | AVL | Midfielder | £5.3m | 16.76 | GW17, GW18, GW19, GW20, GW21 | — | — |
 
 Squad cost: £99.7m.
 
@@ -139,40 +139,40 @@ Squad cost: £99.7m.
 
 | Player | Last 5 GW points | Club | Position | Cost | Weighted score | Starts | Captains | Vice-captains |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | £8.3m | 21.83 | GW17, GW18, GW19, GW20, GW21 | GW19, GW21 | GW17, GW18, GW20 |
-| Branthwaite | GW11: 2, GW12: 4, GW13: 3, GW14: 6, GW15: 3 | EVE | Defender | £5.5m | 13.66 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| Gabriel | GW11: 1, GW12: 1, GW13: 2, GW14: 10, GW15: 2 | ARS | Defender | £8.3m | 21.66 | GW17, GW18, GW19, GW20, GW21 | GW19, GW21 | GW18, GW20 |
+| Branthwaite | GW11: 2, GW12: 4, GW13: 3, GW14: 6, GW15: 3 | EVE | Defender | £5.5m | 13.55 | GW17, GW18, GW19, GW20, GW21 | — | — |
 | Egan | GW12: 0, GW13: 0, GW14: 8, GW15: 7, GW16: 0 | HUL | Defender | £3.9m | 10.64 | GW17, GW18, GW19, GW21 | — | — |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | FUL | Defender | £4.5m | 9.84 | GW20 | — | — |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | FUL | Defender | £4.5m | 9.73 | GW20 | — | — |
 | Furlong | GW11: 1, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | IPS | Defender | £3.9m | 0.00 | Bench | — | — |
-| N.Jackson | GW11: 2, GW12: 2, GW13: 2, GW14: 1, GW15: 20 | AVL | Forward | £7.1m | 17.40 | GW17, GW18, GW19, GW20, GW21 | — | — |
-| Havertz | GW11: 5, GW12: 8, GW13: 1, GW14: 2, GW15: 6 | ARS | Forward | £7.4m | 16.84 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| N.Jackson | GW11: 2, GW12: 2, GW13: 2, GW14: 1, GW15: 20 | AVL | Forward | £7.1m | 17.41 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| Havertz | GW11: 5, GW12: 8, GW13: 1, GW14: 2, GW15: 6 | ARS | Forward | £7.4m | 16.88 | GW17, GW18, GW19, GW20, GW21 | — | — |
 | Isak | GW12: 2, GW13: 2, GW14: 2, GW15: 2, GW16: 2 | LIV | Forward | £9.2m | 15.35 | GW19, GW21 | — | — |
-| Horníček | GW12: 11, GW13: 2, GW14: 2, GW15: 6, GW16: 2 | NEW | Goalkeeper | £5.0m | 12.06 | GW18, GW19, GW21 | — | — |
+| Horníček | GW12: 11, GW13: 2, GW14: 2, GW15: 6, GW16: 2 | NEW | Goalkeeper | £5.0m | 12.21 | GW18, GW19, GW21 | — | — |
 | Leno | GW12: 2, GW13: 1, GW14: 2, GW15: 1, GW16: 7 | FUL | Goalkeeper | £4.5m | 10.70 | GW17, GW20 | — | — |
+| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 19.69 | GW17, GW18, GW19, GW20, GW21 | — | GW17, GW19 |
 | Rogers | GW11: 5, GW12: 2, GW13: 2, GW14: 3, GW15: 10 | CHE | Midfielder | £8.0m | 19.53 | GW17, GW18, GW19, GW20, GW21 | GW17, GW18 | — |
-| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 19.43 | GW17, GW18, GW19, GW20, GW21 | — | GW19 |
-| Rice | GW11: 3, GW12: 0, GW13: 1, GW14: 7, GW15: 2 | ARS | Midfielder | £7.4m | 17.73 | GW17, GW18, GW19, GW20, GW21 | — | GW21 |
-| Gibbs-White | GW11: 2, GW12: 13, GW13: 8, GW14: 3, GW15: 2 | NFO | Midfielder | £8.0m | 17.65 | GW17, GW18, GW19, GW20 | GW20 | — |
+| Rice | GW11: 3, GW12: 0, GW13: 1, GW14: 7, GW15: 2 | ARS | Midfielder | £7.4m | 17.80 | GW17, GW18, GW19, GW20, GW21 | — | GW21 |
+| Gibbs-White | GW11: 2, GW12: 13, GW13: 8, GW14: 3, GW15: 2 | NFO | Midfielder | £8.0m | 17.42 | GW17, GW18, GW19, GW20 | GW20 | — |
 | Mbeumo | GW11: 1, GW12: 1, GW13: 4, GW14: 2, GW15: 6 | MUN | Midfielder | £7.6m | 16.61 | GW17, GW18, GW20, GW21 | — | — |
 
 Squad cost: £98.4m.
 
 ## One-transfer recommendation
 
-**Bassey → Jacquet** (projected weighted XI+captain gain 5.31).
+**Bassey → Jacquet** (projected weighted XI+captain gain 4.98).
 
 | Out | Last 5 GW points (out) | In | Last 5 GW points (in) | Sell | Buy | Bank after | XI+captain gain |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Jacquet | GW12: 4, GW13: 4, GW14: 1, GW15: 8, GW16: 3 | £4.5m | £5.3m | £0.5m | 5.31 |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Silva | GW12: 4, GW13: 9, GW14: 1, GW15: 2, GW16: 10 | £4.5m | £5.3m | £0.5m | 4.92 |
-| Egan | GW12: 0, GW13: 0, GW14: 8, GW15: 7, GW16: 0 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £3.9m | £4.8m | £0.4m | 4.57 |
-| Furlong | GW11: 1, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £3.9m | £4.8m | £0.4m | 4.57 |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £4.5m | £4.8m | £1.0m | 4.57 |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Muharemović | GW12: 8, GW13: 1, GW14: 4, GW15: 8, GW16: 6 | £4.5m | £5.4m | £0.4m | 4.45 |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | De Cuyper | GW11: 1, GW12: 2, GW13: 5, GW14: 6, GW15: 2 | £4.5m | £5.8m | £0.0m | 3.96 |
-| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Araujo | GW12: 1, GW13: 2, GW14: 2, GW15: 8, GW16: 1 | £4.5m | £5.5m | £0.3m | 3.61 |
-| Egan | GW12: 0, GW13: 0, GW14: 8, GW15: 7, GW16: 0 | Kerkez | GW12: 3, GW13: 1, GW14: 1, GW15: 7, GW16: 1 | £3.9m | £5.2m | £0.0m | 3.46 |
-| Furlong | GW11: 1, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | Kerkez | GW12: 3, GW13: 1, GW14: 1, GW15: 7, GW16: 1 | £3.9m | £5.2m | £0.0m | 3.46 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Jacquet | GW12: 4, GW13: 4, GW14: 1, GW15: 8, GW16: 3 | £4.5m | £5.3m | £0.5m | 4.98 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Silva | GW12: 4, GW13: 9, GW14: 1, GW15: 2, GW16: 10 | £4.5m | £5.3m | £0.5m | 4.93 |
+| Egan | GW12: 0, GW13: 0, GW14: 8, GW15: 7, GW16: 0 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £3.9m | £4.8m | £0.4m | 4.59 |
+| Furlong | GW11: 1, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £3.9m | £4.8m | £0.4m | 4.59 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Colwill | GW11: 0, GW12: 1, GW13: 8, GW14: 5, GW15: 4 | £4.5m | £4.8m | £1.0m | 4.59 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Muharemović | GW12: 8, GW13: 1, GW14: 4, GW15: 8, GW16: 6 | £4.5m | £5.4m | £0.4m | 4.47 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | De Cuyper | GW11: 1, GW12: 2, GW13: 5, GW14: 6, GW15: 2 | £4.5m | £5.8m | £0.0m | 3.82 |
+| Bassey | GW12: 3, GW13: 2, GW14: 0, GW15: 0, GW16: 3 | Araujo | GW12: 1, GW13: 2, GW14: 2, GW15: 8, GW16: 1 | £4.5m | £5.5m | £0.3m | 3.65 |
+| Egan | GW12: 0, GW13: 0, GW14: 8, GW15: 7, GW16: 0 | Kerkez | GW12: 3, GW13: 1, GW14: 1, GW15: 7, GW16: 1 | £3.9m | £5.2m | £0.0m | 3.59 |
+| Furlong | GW11: 1, GW12: 0, GW13: 0, GW14: 0, GW15: 0 | Kerkez | GW12: 3, GW13: 1, GW14: 1, GW15: 7, GW16: 1 | £3.9m | £5.2m | £0.0m | 3.59 |
 
 ## Limits
 
