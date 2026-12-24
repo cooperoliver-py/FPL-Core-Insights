@@ -1,8 +1,8 @@
 # FPL predictions: 2026-2027, GW17
 
-Last generated: 2026-12-23 21:28 UTC
+Last generated: 2026-12-24 06:35 UTC
 
-Data commit: `f890eb43c359dd6bb46e6843174a583ee8eb76ea`
+Data commit: `08a771549820c002a7c1b09d80620152eefef91c`
 
 ## Data freshness
 
@@ -90,8 +90,8 @@ Last 5 GW points are recorded current-season FPL totals, oldest to newest. Zero-
 | N.Jackson | GW12: 2, GW13: 2, GW14: 1, GW15: 20, GW16: 2 | AVL | Forward | 4.65 | 4.23 | 3.96 | 4.13 | 4.23 | 17.06 | 2.44 | high | 5-GW avg pts 5.40; mins 78; xGI 0.66; current GWs 16; fixture Elo diff +61 |
 | Groß | GW12: 2, GW13: 3, GW14: 3, GW15: 10, GW16: 8 | BHA | Midfielder | 4.49 | 4.38 | 3.74 | 4.14 | 3.80 | 16.60 | 2.59 | high | 5-GW avg pts 5.20; mins 90; xGI 0.63; current GWs 16; fixture Elo diff -1 |
 | Mbeumo | GW12: 1, GW13: 4, GW14: 2, GW15: 6, GW16: 2 | MUN | Midfielder | 4.27 | 4.54 | 4.22 | 4.32 | 4.19 | 17.27 | 2.30 | high | 5-GW avg pts 3.00; mins 67; xGI 0.67; current GWs 16; fixture Elo diff +84 |
+| Gomez | GW12: 2, GW13: 3, GW14: 3, GW15: 11, GW16: 16 | BHA | Midfielder | 4.27 | 4.34 | 3.78 | 3.89 | 3.84 | 16.23 | 3.18 | high | 5-GW avg pts 7.00; mins 78; xGI 0.46; current GWs 16; fixture Elo diff -1 |
 | Rice | GW12: 0, GW13: 1, GW14: 7, GW15: 2, GW16: 4 | ARS | Midfielder | 4.26 | 4.28 | 4.96 | 3.98 | 4.52 | 17.57 | 2.37 | high | 5-GW avg pts 2.80; mins 60; xGI 0.16; current GWs 16; fixture Elo diff +339 |
-| Gomez | GW12: 2, GW13: 3, GW14: 3, GW15: 11, GW16: 16 | BHA | Midfielder | 4.26 | 4.33 | 3.79 | 3.90 | 3.83 | 16.22 | 3.24 | high | 5-GW avg pts 7.00; mins 78; xGI 0.46; current GWs 16; fixture Elo diff -1 |
 | Thiago | GW12: 0, GW13: 0, GW14: 9, GW15: 2, GW16: 5 | BRE | Forward | 4.23 | 4.23 | 3.77 | 2.60 | 3.69 | 15.08 | 1.91 | high | 5-GW avg pts 3.20; mins 52; xGI 0.48; current GWs 16; fixture Elo diff +34 |
 | McGinn | GW12: 1, GW13: 2, GW14: 2, GW15: 6, GW16: 2 | AVL | Midfielder | 4.22 | 3.82 | 3.51 | 3.85 | 3.81 | 15.44 | 2.91 | high | 5-GW avg pts 2.60; mins 84; xGI 0.32; current GWs 16; fixture Elo diff +61 |
 | Alysson | GW12: 7, GW13: 1, GW14: 6, GW15: 13, GW16: 15 | AVL | Midfielder | 4.21 | 3.86 | 3.55 | 3.86 | 3.86 | 15.55 | 3.05 | high | 5-GW avg pts 8.40; mins 49; xGI 0.43; current GWs 16; fixture Elo diff +61 |
