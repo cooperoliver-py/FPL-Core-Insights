@@ -1,8 +1,8 @@
 # FPL predictions: 2026-2027, GW17
 
-Last generated: 2026-12-25 15:56 UTC
+Last generated: 2026-12-25 21:28 UTC
 
-Data commit: `aaaae6f91a865b993fea0550a8946612bb3d8821`
+Data commit: `7e4b346726a5af8c4713d9e3c0bc9d76f9b7580b`
 
 ## Data freshness
 
@@ -82,7 +82,7 @@ Last 5 GW points are recorded current-season FPL totals, oldest to newest. Zero-
 | Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | 5.99 | 4.20 | 7.34 | 4.91 | 4.61 | 21.85 | 2.70 | high | 5-GW avg pts 5.60; mins 88; xGI 0.58; current GWs 16; fixture Elo diff +180 |
 | Neto | GW12: 9, GW13: 4, GW14: 7, GW15: 9, GW16: 2 | CHE | Midfielder | 5.87 | 5.82 | 4.07 | 4.09 | 4.50 | 19.93 | 3.02 | high | 5-GW avg pts 6.20; mins 88; xGI 0.44; current GWs 16; fixture Elo diff +95 |
 | Szoboszlai | GW12: 10, GW13: 2, GW14: 2, GW15: 3, GW16: 2 | LIV | Midfielder | 5.37 | 3.70 | 5.54 | 4.36 | 3.95 | 18.56 | 2.69 | high | 5-GW avg pts 3.80; mins 87; xGI 0.38; current GWs 16; fixture Elo diff +180 |
-| B.Fernandes | GW12: 4, GW13: 1, GW14: 16, GW15: 3, GW16: 15 | MUN | Midfielder | 5.26 | 5.60 | 4.47 | 4.92 | 4.54 | 20.05 | 1.71 | high | 5-GW avg pts 7.80; mins 90; xGI 0.80; current GWs 16; fixture Elo diff +84 |
+| B.Fernandes | GW12: 4, GW13: 1, GW14: 16, GW15: 3, GW16: 15 | MUN | Midfielder | 5.36 | 5.71 | 4.58 | 5.03 | 4.65 | 20.48 | 1.75 | high | 5-GW avg pts 7.80; mins 90; xGI 0.80; current GWs 16; fixture Elo diff +84 |
 | Haaland | GW12: 9, GW13: 8, GW14: 6, GW15: 6, GW16: 13 | MCI | Forward | 4.98 | 5.20 | 5.87 | 5.20 | 5.75 | 21.44 | 1.35 | high | 5-GW avg pts 8.40; mins 90; xGI 0.95; current GWs 16; fixture Elo diff +163 |
 | Gabriel | GW12: 1, GW13: 2, GW14: 10, GW15: 2, GW16: 3 | ARS | Defender | 4.93 | 4.95 | 5.71 | 4.55 | 5.38 | 20.37 | 2.45 | high | 5-GW avg pts 3.60; mins 90; xGI 0.14; current GWs 16; fixture Elo diff +339 |
 | Havertz | GW12: 8, GW13: 1, GW14: 2, GW15: 6, GW16: 8 | ARS | Forward | 4.70 | 4.71 | 5.23 | 4.67 | 4.84 | 19.30 | 2.57 | high | 5-GW avg pts 5.00; mins 65; xGI 0.41; current GWs 16; fixture Elo diff +339 |
@@ -108,7 +108,7 @@ Bank: **£1.3m**. Current squad selling value: **£97.7m**. Total available fund
 
 A transfer can spend your bank plus the outgoing player's selling price. Keeping a player does not require buying them back at their current price.
 
-The squad comparison below is affordable with **£0.9m** left in the bank. It may require multiple transfers; use the one-transfer recommendation for your next move.
+The squad comparison below is affordable with **£0.0m** left in the bank. It may require multiple transfers; use the one-transfer recommendation for your next move.
 
 ## ML-optimal squad within your budget
 
@@ -118,19 +118,19 @@ The squad comparison below is affordable with **£0.9m** left in the bank. It ma
 | De Cuyper | GW12: 2, GW13: 5, GW14: 6, GW15: 2, GW16: 14 | BHA | Defender | £5.8m | 18.75 | GW17, GW18, GW19, GW20, GW21 | — | — |
 | Silva | GW12: 4, GW13: 9, GW14: 1, GW15: 2, GW16: 10 | BOU | Defender | £5.3m | 16.12 | GW17, GW18, GW20, GW21 | GW21 | — |
 | Hume | GW12: 0, GW13: 4, GW14: 14, GW15: 4, GW16: 8 | SUN | Defender | £4.1m | 15.52 | GW19 | — | — |
-| Mukiele | GW12: 1, GW13: 4, GW14: 8, GW15: 3, GW16: 7 | SUN | Defender | £5.3m | 14.92 | GW19 | — | — |
+| O'Nien | GW12: 3, GW13: 3, GW14: 8, GW15: 8, GW16: 1 | SUN | Defender | £3.9m | 13.48 | GW19 | — | — |
 | Havertz | GW12: 8, GW13: 1, GW14: 2, GW15: 6, GW16: 8 | ARS | Forward | £7.5m | 19.30 | GW17, GW18, GW19, GW20, GW21 | — | — |
 | Calvert-Lewin | GW12: 7, GW13: 2, GW14: 13, GW15: 2, GW16: 11 | LEE | Forward | £6.5m | 18.61 | GW18, GW19, GW21 | — | GW19 |
 | N.Jackson | GW12: 2, GW13: 2, GW14: 1, GW15: 20, GW16: 2 | AVL | Forward | £7.0m | 17.06 | GW17, GW18, GW20, GW21 | — | — |
-| Raya | GW12: 2, GW13: 2, GW14: 3, GW15: 2, GW16: 2 | ARS | Goalkeeper | £6.2m | 14.93 | GW18, GW19, GW21 | — | — |
-| Suzuki | GW12: 2, GW13: 2, GW14: 1, GW15: 6, GW16: 7 | AVL | Goalkeeper | £5.1m | 14.05 | GW17, GW20 | — | — |
-| Rogers | GW12: 2, GW13: 2, GW14: 3, GW15: 10, GW16: 2 | CHE | Midfielder | £8.0m | 22.71 | GW17, GW18, GW19, GW20, GW21 | GW17, GW18 | GW20, GW21 |
-| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 21.85 | GW17, GW18, GW19, GW20, GW21 | GW19 | GW17 |
+| Verbruggen | GW12: 2, GW13: 10, GW14: 9, GW15: 2, GW16: 8 | BHA | Goalkeeper | £5.0m | 14.28 | GW17, GW18, GW19, GW20, GW21 | — | — |
+| Dubravka | GW12: 0, GW13: 0, GW14: 0, GW15: 0, GW16: 0 | TOT | Goalkeeper | £3.8m | 0.50 | Bench | — | — |
+| Rogers | GW12: 2, GW13: 2, GW14: 3, GW15: 10, GW16: 2 | CHE | Midfielder | £8.0m | 22.71 | GW17, GW18, GW19, GW20, GW21 | GW17, GW18 | GW21 |
+| Wirtz | GW12: 7, GW13: 10, GW14: 2, GW15: 3, GW16: 6 | LIV | Midfielder | £8.1m | 21.85 | GW17, GW19, GW20, GW21 | GW19 | GW17 |
+| B.Fernandes | GW12: 4, GW13: 1, GW14: 16, GW15: 3, GW16: 15 | MUN | Midfielder | £11.7m | 20.48 | GW17, GW18, GW19, GW20, GW21 | — | GW20 |
 | Neto | GW12: 9, GW13: 4, GW14: 7, GW15: 9, GW16: 2 | CHE | Midfielder | £6.6m | 19.93 | GW17, GW18, GW20, GW21 | — | GW18 |
 | Gibbs-White | GW12: 13, GW13: 8, GW14: 3, GW15: 2, GW16: 2 | NFO | Midfielder | £8.0m | 18.89 | GW17, GW18, GW19, GW20 | GW20 | — |
-| Szoboszlai | GW12: 10, GW13: 2, GW14: 2, GW15: 3, GW16: 2 | LIV | Midfielder | £6.9m | 18.56 | GW17, GW19, GW20, GW21 | — | — |
 
-Squad cost: £98.7m.
+Squad cost: £99.6m.
 
 ## Your current squad
 
