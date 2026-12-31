@@ -1,0 +1,16 @@
+season,gameweek,position,position_rank,player_code,player_id,first_name,second_name,web_name,team_code,club,points,minutes,goals_scored,assists,clean_sheets,bonus
+2026-2027,15,Goalkeeper,1,200720,82,Caoimhín,Kelleher,Kelleher,94,BRE,11,90.0,0.0,0.0,1.0,3.0
+2026-2027,15,Goalkeeper,2,432720,385,James,Trafford,Trafford,2,LEE,11,90.0,0.0,0.0,1.0,3.0
+2026-2027,15,Defender,1,232351,282,Ryan,Giles,Giles,88,HUL,10,67.0,0.0,1.0,1.0,2.0
+2026-2027,15,Defender,2,146426,279,Semi,Ajayi,Ajayi,88,HUL,9,90.0,0.0,0.0,1.0,1.0
+2026-2027,15,Defender,3,487838,449,Lewis,Hall,Hall,4,NEW,9,90.0,0.0,0.0,1.0,1.0
+2026-2027,15,Defender,4,167512,539,Luke,O'Nien,O'Nien,56,SUN,8,90.0,1.0,0.0,0.0,0.0
+2026-2027,15,Defender,5,243526,331,Gabriel,Gudmundsson,Gudmundsson,2,LEE,8,90.0,0.0,0.0,1.0,2.0
+2026-2027,15,Midfielder,1,184029,15,Martin,Ødegaard,Ødegaard,3,ARS,15,90.0,2.0,0.0,0.0,3.0
+2026-2027,15,Midfielder,2,456512,483,Dan,Ndoye,Ndoye,17,NFO,13,69.0,1.0,1.0,0.0,3.0
+2026-2027,15,Midfielder,3,653481,52,Alysson Edward Franco,da Rocha dos Santos,Alysson,7,AVL,13,15.0,2.0,0.0,0.0,2.0
+2026-2027,15,Midfielder,4,114243,457,Jacob,Murphy,J.Murphy,4,NEW,11,90.0,0.0,2.0,1.0,2.0
+2026-2027,15,Midfielder,5,514254,127,Diego,Gómez Amarilla,Gomez,36,BHA,11,90.0,0.0,2.0,0.0,1.0
+2026-2027,15,Forward,1,517052,166,Nicolas,Jackson,N.Jackson,7,AVL,20,90.0,3.0,1.0,1.0,3.0
+2026-2027,15,Forward,2,231747,223,Jean-Philippe,Mateta,Mateta,31,CRY,13,90.0,2.0,0.0,0.0,3.0
+2026-2027,15,Forward,3,613221,634,Matias,Fernandez-Pardo,Fernandez-Pardo,4,NEW,13,75.0,2.0,0.0,1.0,3.0
