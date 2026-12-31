@@ -12,7 +12,7 @@ try:
 except ModuleNotFoundError:
     import fpl_predictions as engine
 
-LIMITS = ["Predictions are estimates, not guarantees.", "No chips, transfer hits, predicted price changes or recursive future form.", "Live XI scores are measured before autosubs; frozen forecasts may use older model versions."]
+LIMITS = ["Predictions are estimates, not guarantees.", "Bench Boost totals are illustrative; other chips, transfer hits, predicted price changes and recursive future form are not modelled.", "Live XI scores are measured before autosubs; frozen forecasts may use older model versions."]
 
 
 def records(frame):
@@ -186,9 +186,10 @@ def squad_analysis(frame, gameweeks):
         starters, captain = engine.best_lineup(frame, column)
         vice = engine._vice_captain(frame, starters, captain, column)
         points = float(frame.loc[starters, column].sum() + frame.at[captain, column])
+        review = engine.decision_review(frame, gw, starters, captain)
         lineups[str(gw)] = dict(starters=frame.loc[starters, "player_code"].astype(int).tolist(),
-                               bench=frame.loc[~frame.index.isin(starters), "player_code"].astype(int).tolist(),
-                               captain=int(frame.at[captain, "player_code"]), vice_captain=int(frame.at[vice, "player_code"]), points=points)
+                               bench=review["bench_order"],
+                               captain=int(frame.at[captain, "player_code"]), vice_captain=int(frame.at[vice, "player_code"]), points=points, review=review)
         weighted += weight * points
     return dict(players=frame.player_code.astype(int).tolist(), lineups=lineups, weighted_points=weighted)
 
@@ -202,15 +203,18 @@ def analyse(snapshot, draft):
     weeks = snapshot["gameweeks"]
     forecast = engine._apply_exclusions(baseline, exclusions, weeks)
     points = [f"GW{gw}_predicted_points" for gw in weeks]
-    user = user.merge(forecast[["player_code", *points]], on="player_code", validate="one_to_one")
+    user = user.merge(forecast[["player_code", "excluded", *points, *[c for c in engine.FORM_COLUMNS if c in forecast], *[f"GW{gw}_availability" for gw in weeks]]], on="player_code", validate="one_to_one")
     optimal = forecast.loc[engine._select_initial_squad(forecast, weeks, user, bank)]
     costs, available = engine._squad_budget(forecast, user, bank)
-    transfers = records(engine._transfer_options(user, bank, forecast, weeks).head(10))
+    all_transfers = engine._transfer_options(user, bank, forecast, weeks)
+    transfers = records(all_transfers.head(10))
+    strategy = engine.transfer_review(all_transfers, bank, weeks)
+    strategy["two_week_plan"] = engine.two_week_plan(user, bank, forecast, weeks, all_transfers)
     return dict(snapshot_id=snapshot["id"], team=draft,
                 budget=dict(bank=bank, selling_value=float(user.selling_price.sum()), available=available,
                             market_value=float(user.now_cost.sum()), optimal_bank=available-float(costs.loc[optimal.index].sum())),
                 current=squad_analysis(user, weeks), optimal=squad_analysis(optimal, weeks),
-                transfers=transfers, hold=not transfers or transfers[0]["weighted_gain"] <= 1e-9)
+                transfers=transfers, decision_policy=engine.DECISION_POLICY_VERSION, strategy=strategy, hold=not transfers or transfers[0]["weighted_gain"] <= 1e-9)
 
 
 def private_report(snapshot, analysis):
@@ -237,5 +241,5 @@ def private_report(snapshot, analysis):
         forecast, snapshot["evaluation"], snapshot["season"], weeks, set(analysis["optimal"]["players"]),
         pd.DataFrame(analysis["transfers"]), evaluation_context=snapshot["evaluation_context"],
         incomplete_source=snapshot["freshness"], live_performance=pd.DataFrame(snapshot["performance"]),
-        user_squad=user, bank=bank)
+        user_squad=user, bank=bank, strategy=analysis.get("strategy"))
     return forecast, markdown

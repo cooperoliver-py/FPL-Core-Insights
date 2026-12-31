@@ -37,6 +37,27 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 describe('observable UI workflows', () => {
+  it('shows role evidence, Bench Boost and funding options from the server', async () => {
+    const evidence = { availability: 1, appearance_rate: .9, minutes_when_playing: 85, sixty_minute_rate: .9, xgi_per90: .64, attacking_involvement: .54 };
+    const review = { bench_points: 12, boost_points: 48, bench_order: [12, 13, 14, 15], availability_flags: [8],
+      swaps: [{ in_player_code: 12, out_player_code: 8, forecast_cost: .13, reasons: ['Higher recent attacking involvement'], incoming_evidence: evidence, outgoing_evidence: { ...evidence, xgi_per90: .46 } }],
+      captains: [{ player_code: 2, forecast_cost: .4, reasons: [], evidence }], captain_evidence: evidence };
+    const transfer = { ...workspace.analysis!.transfers[0], bank_after: 1.5, bench_boost_gains: { '9': 3 }, weekly_gains: { '9': 2 } };
+    const parsed = workspaceSchema.parse({ ...workspace, analysis: { ...workspace.analysis,
+      current: { ...workspace.analysis!.current, lineups: { '9': { ...workspace.analysis!.current.lineups['9'], review } } },
+      strategy: { funding_transfer: transfer, bench_boost_transfers: { '9': transfer } },
+    } });
+    network.request.mockResolvedValue(parsed);
+    mount();
+    expect(await screen.findByRole('region', { name: 'Decision review' })).toBeTruthy();
+    expect(screen.getByText('Higher recent attacking involvement')).toBeTruthy();
+    expect(screen.getByText('0.13 pts cost')).toBeTruthy();
+    expect(screen.getByText('With Bench Boost')).toBeTruthy();
+    expect(screen.getByText('Release funds')).toBeTruthy();
+    expect(screen.getByText('Bench Boost · GW9')).toBeTruthy();
+    expect(screen.getByText('Roll a transfer')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Save as current team' })).toBeNull();
+  });
   it('does not create an unsaved preview by opening and closing the editor', async () => {
     mount();
     fireEvent.click(await screen.findByRole('button', { name: 'Edit team' }));

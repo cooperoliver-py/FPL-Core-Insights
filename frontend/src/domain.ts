@@ -28,17 +28,37 @@ export const snapshotSchema = z.object({
   limits: z.array(z.string()), methodology: z.string(),
 }).catchall(z.unknown());
 export type Snapshot = z.infer<typeof snapshotSchema>;
-const lineupSchema = z.object({ starters: z.array(z.number()), bench: z.array(z.number()), captain: z.number(), vice_captain: z.number(), points: z.number() });
+const evidenceSchema = z.object({
+  predicted_points: z.number().nullable().optional(), penalties_order: z.number().nullable().optional(),
+  availability: z.number().nullable(), appearance_rate: z.number().nullable(),
+  minutes_when_playing: z.number().nullable(), sixty_minute_rate: z.number().nullable(),
+  xgi_per90: z.number().nullable(), attacking_involvement: z.number().nullable(),
+});
+const decisionReviewSchema = z.object({
+  bench_points: z.number(), boost_points: z.number(), bench_order: z.array(z.number()),
+  availability_flags: z.array(z.number()),
+  swaps: z.array(z.object({ in_player_code: z.number(), out_player_code: z.number(),
+    forecast_cost: z.number().nonnegative(), reasons: z.array(z.string()), captain_player_code: z.number().optional(),
+    incoming_evidence: evidenceSchema, outgoing_evidence: evidenceSchema })),
+  captains: z.array(z.object({ player_code: z.number(), forecast_cost: z.number().nonnegative(),
+    reasons: z.array(z.string()), evidence: evidenceSchema })),
+  captain_evidence: evidenceSchema,
+});
+export type DecisionReview = z.infer<typeof decisionReviewSchema>;
+export type DecisionEvidence = z.infer<typeof evidenceSchema>;
+const lineupSchema = z.object({ starters: z.array(z.number()), bench: z.array(z.number()), captain: z.number(), vice_captain: z.number(), points: z.number(), review: decisionReviewSchema.optional() });
 const squadAnalysisSchema = z.object({ players: z.array(z.number()), lineups: z.record(z.string(), lineupSchema), weighted_points: z.number() });
 export const transferSchema = z.object({
   out_player_code: z.number(), in_player_code: z.number(), out: z.string(), in: z.string(),
   selling_price: z.number(), buy_price: z.number(), bank_after: z.number(), weighted_gain: z.number(),
+  weekly_gains: z.record(z.string(), z.number()).optional(), bench_boost_gains: z.record(z.string(), z.number()).optional(),
 });
 export type Transfer = z.infer<typeof transferSchema>;
 export const analysisSchema = z.object({
   snapshot_id: z.string(), team: squadSchema,
   budget: z.object({ bank: z.number(), selling_value: z.number(), available: z.number(), optimal_bank: z.number(), market_value: z.number() }),
   current: squadAnalysisSchema, optimal: squadAnalysisSchema, transfers: z.array(transferSchema), hold: z.boolean(),
+  decision_policy: z.string().optional(), strategy: z.object({ funding_transfer: transferSchema.nullable(), bench_boost_transfers: z.record(z.string(), transferSchema.nullable()), two_week_plan: z.object({ first: transferSchema, second: transferSchema, first_week: z.number(), second_week: z.number(), weighted_gain: z.number(), bank_after: z.number() }).nullable().optional() }).optional(),
 });
 export type Analysis = z.infer<typeof analysisSchema>;
 export type SquadAnalysis = z.infer<typeof squadAnalysisSchema>;

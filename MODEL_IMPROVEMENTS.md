@@ -59,3 +59,12 @@ Historical match exports have no publication timestamps, so backtests assume fin
 The retrospective comparison now exercises five-week availability, but does not independently establish the benefit of current-season refitting, summer cold starts, or prediction intervals. Future form/workload and prices stay fixed at the forecast origin. These evaluations measure player predictions, not historical squad/transfer optimization. Bench autosubstitution and transfer-option value remain outside the optimiser's objective. Completed archived forecasts remain frozen; use future completed live gameweeks to evaluate this version prospectively.
 
 Validation includes 44 passing tests, an end-to-end forecast run, and regression checks for snapshot quarantine, cross-season identity collisions, shifted features, future match/Elo exclusion, frozen-origin horizon evaluation, returning-player selection, missing workload, past-deadline rejection and injury/suspension boundaries.
+
+## Decision policy v1 (31 December 2026)
+
+The fitted v3 forecast estimator is unchanged. [Decision review v1](docs/FPML_DECISION_POLICY.md)
+adds a separate, transparent review layer and exact batched transfer search.
+The archive replay is mixed and too small to support automatic heuristic boosts.
+It establishes the rationale for surfacing close calls and alternatives while
+retaining raw expected points as a baseline. Use the separate evaluator to
+measure prospective decision quality as more frozen Gameweeks complete.

@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TRAIN_SEASON = "2025-2026"
 MODEL_VERSION = "v3-snapshot-availability"
+DECISION_POLICY_VERSION = "review-v1"
 HORIZON_WEIGHTS = (1.0, 0.9, 0.8, 0.7, 0.6)
 LAG_WINDOWS = (3, 5)
 RECENT_EWM_ALPHA = 0.35
@@ -1197,28 +1198,32 @@ def resolve_squad(
     return resolved, bank, excluded_codes
 
 
-def _exact_lineup_score(squad: pd.DataFrame, points_column: str) -> float:
-    points = pd.to_numeric(squad[points_column], errors="coerce").fillna(0).to_numpy(float)
-    positions = squad["position"].to_numpy()
+def _lineup_scores(points: np.ndarray, positions: np.ndarray) -> np.ndarray:
+    """Exact legal XI plus captain scores for a batch of squads and Gameweeks."""
     ranked = {
-        position: np.sort(points[positions == position])[::-1]
+        position: np.sort(points[:, positions == position, :], axis=1)[:, ::-1, :]
         for position in POSITION_COUNTS
     }
-    best = -np.inf
+    best = np.full((points.shape[0], points.shape[2]), -np.inf)
     for defenders in range(3, 6):
         for midfielders in range(2, 6):
             forwards = 10 - defenders - midfielders
             if not 1 <= forwards <= 3:
                 continue
-            formation = (
-                ("Goalkeeper", 1),
-                ("Defender", defenders),
-                ("Midfielder", midfielders),
-                ("Forward", forwards),
-            )
-            selected = [ranked[position][:amount] for position, amount in formation]
-            total = float(sum(values.sum() for values in selected) + max(values[0] for values in selected))
-            best = max(best, total)
+            formation = (("Goalkeeper", 1), ("Defender", defenders),
+                         ("Midfielder", midfielders), ("Forward", forwards))
+            selected = [ranked[position][:, :amount, :] for position, amount in formation]
+            total = sum(values.sum(axis=1) for values in selected)
+            captain = np.maximum.reduce([values[:, 0, :] for values in selected])
+            best = np.maximum(best, total + captain)
+    return best
+
+
+def _exact_lineup_score(squad: pd.DataFrame, points_column: str) -> float:
+    points = pd.to_numeric(squad[points_column], errors="coerce").fillna(0).to_numpy(float)
+    excluded = squad.get("excluded", pd.Series(False, index=squad.index)).fillna(False)
+    points = np.where(excluded.to_numpy(bool), -np.inf, points)
+    best = float(_lineup_scores(points[None, :, None], squad["position"].to_numpy())[0, 0])
     if not np.isfinite(best):
         raise ValueError("no legal starting XI can be formed")
     return best
@@ -1230,81 +1235,210 @@ def _transfer_options(
     forecast: pd.DataFrame,
     gameweeks: list[int],
 ) -> pd.DataFrame:
-    point_columns = [f"GW{gameweek}_predicted_points" for gameweek in gameweeks]
-    columns = [
-        "player_code",
-        "web_name",
-        "team_code",
-        "position",
-        "status",
-        "excluded",
-        "now_cost",
-        *point_columns,
-    ]
-    pool = forecast[columns].copy().set_index("player_code", drop=False)
-    pool["_selectable"] = _selectable(forecast, gameweeks).to_numpy()
-    squad = user_squad.drop(columns=[column for column in point_columns if column in user_squad]).merge(
-        forecast[["player_code", *point_columns]], on="player_code", how="left", validate="one_to_one"
-    )
-    weights = HORIZON_WEIGHTS[: len(gameweeks)]
-    base_score = sum(
-        weight * _exact_lineup_score(squad, column) for weight, column in zip(weights, point_columns)
-    )
-    squad_codes = set(squad["player_code"])
+    point_columns = [f"GW{gw}_predicted_points" for gw in gameweeks]
+    pool = forecast.set_index("player_code", drop=False)
+    squad = user_squad.reset_index(drop=True)
+    owned = pool.loc[squad["player_code"]]
+    squad_points = owned[point_columns].to_numpy(float)
+    exclusions = owned["excluded"].to_numpy(bool)
+    eligible_points = np.where(exclusions[:, None], -np.inf, squad_points)
+    positions = squad["position"].to_numpy()
+    weights = np.asarray(HORIZON_WEIGHTS[:len(gameweeks)])
+    base = _lineup_scores(eligible_points[None, :, :], positions)[0]
+    if not np.isfinite(base).all():
+        raise ValueError("current squad cannot form a legal XI without excluded players")
+    base_boost = squad_points.sum(axis=0) + eligible_points.max(axis=0)
+    candidates = pool.loc[_selectable(forecast, gameweeks).to_numpy() & ~pool.index.isin(owned.index)]
     club_counts = Counter(squad["team_code"])
-    options: list[dict[str, float | int | str]] = []
-    for outgoing_index, outgoing in squad.iterrows():
-        selling_price = calculate_selling_price(outgoing["purchase_price"], outgoing["now_cost"])
-        funds = bank + selling_price
-        incoming_pool = pool.loc[
-            (~pool.index.isin(squad_codes))
-            & (pool["position"] == outgoing["position"])
-            & pool["_selectable"]
-            & (pool["now_cost"] <= funds + 1e-9)
-        ].sort_index(kind="mergesort")
-        for incoming in incoming_pool.itertuples(index=False):
-            counts = club_counts.copy()
-            counts[outgoing["team_code"]] -= 1
-            counts[incoming.team_code] += 1
-            if counts[incoming.team_code] > 3:
+    options = []
+    for index, outgoing in squad.iterrows():
+        selling = calculate_selling_price(outgoing["purchase_price"], outgoing["now_cost"])
+        funds = bank + selling
+        counts = club_counts.copy()
+        counts[outgoing["team_code"]] -= 1
+        full_clubs = [club for club, count in counts.items() if count >= 3]
+        incoming = candidates.loc[
+            candidates["position"].eq(outgoing["position"])
+            & candidates["now_cost"].le(funds + 1e-9)
+            & ~candidates["team_code"].isin(full_clubs)
+        ]
+        if incoming.empty:
+            continue
+        raw = incoming[point_columns].to_numpy(float)
+        batch = np.repeat(eligible_points[None, :, :], len(incoming), axis=0)
+        batch[:, index, :] = raw
+        scores = _lineup_scores(batch, positions)
+        gains = scores - base
+        boost = (squad_points.sum(axis=0) - squad_points[index] + raw
+                 + batch.max(axis=1) - base_boost)
+        for j, player in enumerate(incoming.itertuples(index=False)):
+            if not np.isfinite(gains[j]).all():
                 continue
-            replacement = squad.copy()
-            for column in columns:
-                replacement.at[outgoing_index, column] = getattr(incoming, column)
-            new_score = sum(
-                weight * _exact_lineup_score(replacement, column)
-                for weight, column in zip(weights, point_columns)
-            )
-            options.append(
-                {
-                    "out_player_code": int(outgoing["player_code"]),
-                    "out": outgoing["web_name"],
-                    "in_player_code": int(incoming.player_code),
-                    "in": incoming.web_name,
-                    "selling_price": selling_price,
-                    "buy_price": float(incoming.now_cost),
-                    "bank_after": funds - float(incoming.now_cost),
-                    "weighted_gain": new_score - base_score,
-                }
-            )
-    if not options:
-        return pd.DataFrame(
-            columns=(
-                "out_player_code",
-                "out",
-                "in_player_code",
-                "in",
-                "selling_price",
-                "buy_price",
-                "bank_after",
-                "weighted_gain",
-            )
-        )
-    return pd.DataFrame(options).sort_values(
+            options.append(dict(
+                out_player_code=int(outgoing["player_code"]), out=outgoing["web_name"],
+                in_player_code=int(player.player_code), **{"in": player.web_name},
+                selling_price=selling, buy_price=float(player.now_cost),
+                bank_after=round(funds - float(player.now_cost), 10),
+                weighted_gain=float(gains[j] @ weights),
+                weekly_gains={str(gw): float(gain) for gw, gain in zip(gameweeks, gains[j])},
+                bench_boost_gains={str(gw): float(gain) for gw, gain in zip(gameweeks, boost[j])},
+            ))
+    columns = ["out_player_code", "out", "in_player_code", "in", "selling_price",
+               "buy_price", "bank_after", "weighted_gain", "weekly_gains", "bench_boost_gains"]
+    return pd.DataFrame(options, columns=columns).sort_values(
         ["weighted_gain", "out_player_code", "in_player_code"],
-        ascending=[False, True, True],
-        kind="mergesort",
+        ascending=[False, True, True], kind="mergesort",
     ).reset_index(drop=True)
+
+
+def _observed_number(player: pd.Series, key: str) -> float | None:
+    value = player.get(key)
+    return float(value) if isinstance(value, (int, float, np.number)) and np.isfinite(value) else None
+
+
+def decision_evidence(player: pd.Series, gw: int) -> dict:
+    """Historical role indicators, not calibrated appearance probabilities."""
+    appearance = _observed_number(player, "appearance_rate")
+    minutes = _observed_number(player, "minutes_when_playing")
+    xg = _observed_number(player, "expected_goals_per90")
+    xa = _observed_number(player, "expected_assists_per90")
+    rate_minutes = _observed_number(player, "rate_minutes")
+    xgi = xg + xa if xg is not None and xa is not None and rate_minutes is not None and rate_minutes >= 180 else None
+    threat = xgi * minutes / 90 * appearance if xgi is not None and minutes is not None and appearance is not None else None
+    return dict(predicted_points=_observed_number(player, f"GW{gw}_predicted_points"),
+                penalties_order=_observed_number(player, "penalties_order_lag1"),
+                availability=_observed_number(player, f"GW{gw}_availability"),
+                appearance_rate=appearance, minutes_when_playing=minutes,
+                sixty_minute_rate=_observed_number(player, "sixty_minute_rate"),
+                xgi_per90=xgi, attacking_involvement=threat)
+
+
+def _review_reasons(challenger: dict, favourite: dict, compare_attack: bool) -> list[str]:
+    reasons = []
+    for key, threshold, label in (
+        ("availability", .15, "Better forecast availability"),
+        ("sixty_minute_rate", .15, "More frequent 60-minute appearances"),
+    ):
+        a, b = challenger[key], favourite[key]
+        if a is not None and b is not None and a - b >= threshold - 1e-9:
+            reasons.append(label)
+    a, b = challenger["attacking_involvement"], favourite["attacking_involvement"]
+    if compare_attack and a is not None and b is not None and a - b >= .1 - 1e-9 and all(
+        e["availability"] is not None and e["availability"] >= .9
+        and e["appearance_rate"] is not None and e["appearance_rate"] >= .8
+        and e["minutes_when_playing"] is not None and e["minutes_when_playing"] >= 60
+        for e in (challenger, favourite)
+    ):
+        reasons.append("Higher recent attacking involvement")
+    return reasons
+
+
+def decision_review(squad: pd.DataFrame, gw: int, starters: list, captain) -> dict:
+    """Surface legal close calls without silently changing the raw model XI."""
+    column = f"GW{gw}_predicted_points"
+    excluded = squad.get("excluded", pd.Series(False, index=squad.index)).fillna(False).astype(bool)
+    bench = squad.loc[~squad.index.isin(starters)].sort_values(
+        [column, "player_code"], ascending=[False, True], kind="mergesort")
+    bench = pd.concat([bench.loc[bench.position.eq("Goalkeeper")], bench.loc[~bench.position.eq("Goalkeeper")]])
+    evidence = {idx: decision_evidence(row, gw) for idx, row in squad.iterrows()}
+    code = lambda idx: int(squad.at[idx, "player_code"])
+    raw_points = float(squad.loc[starters, column].sum() + squad.at[captain, column])
+    swaps = []
+    for incoming in bench.index:
+        if excluded.at[incoming] or evidence[incoming]["availability"] == 0:
+            continue
+        for outgoing in starters:
+            alternative = [idx for idx in starters if idx != outgoing] + [incoming]
+            counts = squad.loc[alternative, "position"].value_counts()
+            if not all(low <= counts.get(pos, 0) <= high for pos, (low, high) in LINEUP_LIMITS.items()):
+                continue
+            points = squad.loc[alternative, column]
+            gap = max(0., raw_points - float(points.sum() + points.max()))
+            if gap > .5 + 1e-9:
+                continue
+            reasons = _review_reasons(evidence[incoming], evidence[outgoing],
+                                      squad.at[incoming, "position"] == squad.at[outgoing, "position"]
+                                      and squad.at[incoming, "position"] in {"Midfielder", "Forward"})
+            swaps.append(dict(in_player_code=code(incoming), out_player_code=code(outgoing),
+                              forecast_cost=gap, reasons=reasons,
+                              captain_player_code=code(captain if captain in alternative and abs(points.max() - squad.at[captain, column]) < 1e-9 else points.idxmax()),
+                              incoming_evidence=evidence[incoming], outgoing_evidence=evidence[outgoing]))
+    swaps.sort(key=lambda x: (not bool(x["reasons"]), x["forecast_cost"], x["in_player_code"], x["out_player_code"]))
+    captains = []
+    for idx in starters:
+        gap = float(squad.at[captain, column] - squad.at[idx, column])
+        if idx != captain and evidence[idx]["availability"] != 0:
+            captains.append(dict(player_code=code(idx), forecast_cost=max(0., gap),
+                                 reasons=_review_reasons(evidence[idx], evidence[captain],
+                                                         squad.at[idx, "position"] == squad.at[captain, "position"]
+                                                         and squad.at[idx, "position"] in {"Midfielder", "Forward"}),
+                                 evidence=evidence[idx]))
+    captains.sort(key=lambda x: (x["forecast_cost"] > 1.0 + 1e-9, not bool(x["reasons"]) if x["forecast_cost"] <= 1.0 + 1e-9 else False, x["forecast_cost"], x["player_code"]))
+    flags = [code(idx) for idx in squad.index if not excluded.at[idx] and (
+        evidence[idx]["availability"] is not None and evidence[idx]["availability"] < .9
+        or evidence[idx]["sixty_minute_rate"] is not None and evidence[idx]["sixty_minute_rate"] < .6
+    )]
+    bench_points = float(bench[column].sum())
+    return dict(bench_points=bench_points, boost_points=raw_points + bench_points,
+                bench_order=bench.player_code.astype(int).tolist(), availability_flags=flags,
+                swaps=swaps[:5], captains=captains[:4], captain_evidence=evidence[captain])
+
+
+def transfer_review(transfers: pd.DataFrame, bank: float, gameweeks: list[int]) -> dict:
+    """Compare the best normal, cash-raising and Bench Boost moves; never activate chips."""
+    if transfers.empty or "weekly_gains" not in transfers:
+        return dict(funding_transfer=None, bench_boost_transfers={str(gw): None for gw in gameweeks})
+    funding = transfers.loc[transfers.bank_after.ge(bank + .3 - 1e-9) & transfers.weighted_gain.ge(-1)]
+    boosts = {}
+    for gw in gameweeks:
+        key = str(gw)
+        gains = transfers.bench_boost_gains.map(lambda g: g[key])
+        best = gains.idxmax()
+        boosts[key] = transfers.loc[best].to_dict() if gains.loc[best] > 1e-9 else None
+    return dict(funding_transfer=funding.iloc[0].to_dict() if not funding.empty else None,
+                bench_boost_transfers=boosts)
+
+
+def two_week_plan(user_squad: pd.DataFrame, bank: float, forecast: pd.DataFrame,
+                  gameweeks: list[int], transfers: pd.DataFrame) -> dict | None:
+    """Bounded two-step lookahead; fixed prices and one transfer at each deadline."""
+    if len(gameweeks) < 2 or transfers.empty:
+        return None
+    first_week, second_week = gameweeks[:2]
+    cash_moves = transfers.loc[transfers.bank_after.ge(bank + .3 - 1e-9)
+                               & transfers.weighted_gain.ge(-2)]
+    boost_moves = transfers.sort_values("weighted_gain", ascending=False).copy()
+    boost_moves["_boost"] = boost_moves.bench_boost_gains.map(lambda g: g[str(first_week)])
+    shortlist = pd.concat([transfers.head(6), cash_moves.head(4),
+                           boost_moves.nlargest(2, "_boost").drop(columns="_boost")])
+    shortlist = shortlist.drop_duplicates(["out_player_code", "in_player_code"])
+    metadata = forecast.set_index("player_code")
+    weights = np.asarray(HORIZON_WEIGHTS[1:len(gameweeks)])
+    best = None
+    for _, first in shortlist.iterrows():
+        updated = user_squad.copy()
+        index = updated.index[updated.player_code.eq(first.out_player_code)][0]
+        player = metadata.loc[first.in_player_code]
+        for key in ("player_code", "player_id", "web_name", "team_code", "team", "position", "status", "now_cost"):
+            if key in updated:
+                updated.at[index, key] = first.in_player_code if key == "player_code" else player.get(key)
+        updated.at[index, "purchase_price"] = first.buy_price
+        later = _transfer_options(updated, float(first.bank_after), forecast, gameweeks[1:])
+        # Avoid selling the player just bought or buying back the player just sold.
+        later = later.loc[~later.out_player_code.eq(first.in_player_code) & ~later.in_player_code.eq(first.out_player_code)]
+        if later.empty:
+            continue
+        gain = later.weekly_gains.map(lambda gains: float(np.asarray(
+            [gains[str(gw)] for gw in gameweeks[1:]]) @ weights))
+        index = gain.idxmax()
+        if gain.loc[index] <= 1e-9:
+            continue
+        total = float(first.weighted_gain + gain.loc[index])
+        if total > max(0., float(transfers.iloc[0].weighted_gain)) + 1e-9 and (best is None or total > best["weighted_gain"] + 1e-9):
+            best = dict(first=first.to_dict(), second=later.loc[index].to_dict(),
+                        first_week=first_week, second_week=second_week,
+                        weighted_gain=total, bank_after=float(later.loc[index, "bank_after"]))
+    return best
 
 
 def _data_sha() -> str:
@@ -1352,6 +1486,7 @@ def _render_markdown(
     live_performance: pd.DataFrame | None = None,
     user_squad: pd.DataFrame | None = None,
     bank: float = 0.0,
+    strategy: dict | None = None,
 ) -> str:
     point_columns = [f"GW{gameweek}_predicted_points" for gameweek in gameweeks]
     lines = [
@@ -1639,11 +1774,44 @@ def _render_markdown(
                 "",
             )
         )
+    if user_squad is not None:
+        owned = forecast.loc[forecast.player_code.isin(user_squad.player_code)]
+        gw = gameweeks[0]
+        column = f"GW{gw}_predicted_points"
+        starters, captain = best_lineup(owned, column)
+        review = decision_review(owned, gw, starters, captain)
+        names = owned.set_index("player_code").web_name
+        lines.extend((f"## GW{gw} decision review", "",
+                      "Raw forecasts remain unchanged. Close calls are review candidates, not validated overrides.",
+                      f"Projected bench: {review['bench_points']:.2f}; gross Bench Boost total: {review['boost_points']:.2f} (before autosubs).",
+                      "Bench order (reserve keeper first): " + ", ".join(names.loc[review["bench_order"]]), ""))
+        if review["availability_flags"]:
+            lines.extend(("Check minutes/availability: " + ", ".join(names.loc[review["availability_flags"]]), ""))
+        for swap in review["swaps"]:
+            reason = "; ".join(swap["reasons"]) or "Close forecast; check team news and role"
+            lines.append(f"- Start {names.loc[swap['in_player_code']]} instead of {names.loc[swap['out_player_code']]}: {swap['forecast_cost']:.2f} projected XI cost. {reason}.")
+        for alternative in review["captains"]:
+            reason = "; ".join(alternative["reasons"]) or "Close forecast; compare role and news"
+            lines.append(f"- Captain alternative {names.loc[alternative['player_code']]}: {alternative['forecast_cost']:.2f} projected points behind. {reason}.")
+        lines.append("")
+        if transfers is not None:
+            strategy = strategy or transfer_review(transfers, bank, gameweeks)
+            funding = strategy["funding_transfer"]
+            boost = strategy["bench_boost_transfers"][str(gw)]
+            if funding:
+                lines.extend((f"Funding option: {funding['out']} → {funding['in']}, £{funding['bank_after']:.1f}m bank, {funding['weighted_gain']:+.2f} weighted XI gain.", ""))
+            if boost:
+                lines.extend((f"Bench Boost option: {boost['out']} → {boost['in']}, {boost['bench_boost_gains'][str(gw)]:+.2f} projected full-15 plus captain gain.", ""))
+            plan = strategy.get("two_week_plan")
+            if plan:
+                first, second = plan["first"], plan["second"]
+                lines.extend((f"Conditional two-week route: GW{plan['first_week']} {first['out']} → {first['in']}; GW{plan['second_week']} {second['out']} → {second['in']}. {plan['weighted_gain']:+.2f} weighted XI gain, £{plan['bank_after']:.1f}m bank. Bounded shortlist, fixed prices, before hits.", ""))
+            lines.extend(("Check free transfers, chip availability, fixtures and late team news before confirming. Rolling is an option; gains are before hits.", ""))
     lines.extend(
         (
             "## Limits",
             "",
-            "Predictions are estimates, not guarantees. The model does not use chips, transfer hits, "
+            "Predictions are estimates, not guarantees. Bench Boost totals are illustrative; other chips, transfer hits, "
             "price-change forecasts, or recursive future form.",
             "",
         )
@@ -1967,6 +2135,7 @@ def run(
         forecast[f"current_GW{gameweek_value}_vice_captain"] = False
 
     transfers = None
+    strategy = None
     if user_squad is not None:
         user_codes = set(user_squad["player_code"].astype(int))
         forecast["current_squad"] = forecast["player_code"].astype(int).isin(user_codes)
@@ -1993,6 +2162,8 @@ def run(
                 "player_code"
             ].astype(int).eq(vice_captain_code)
         transfers = _transfer_options(user_squad, bank, forecast, gameweeks)
+        strategy = transfer_review(transfers, bank, gameweeks)
+        strategy["two_week_plan"] = two_week_plan(user_squad, bank, forecast, gameweeks, transfers)
 
     markdown = _render_markdown(
         forecast,
@@ -2006,6 +2177,7 @@ def run(
         live_performance=live_performance,
         user_squad=user_squad,
         bank=bank,
+        strategy=strategy,
     )
     return _write_outputs(
         forecast, markdown, output_dir, gameweeks, season, live_performance

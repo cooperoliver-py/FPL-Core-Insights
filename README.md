@@ -13,7 +13,7 @@ It combines three powerful data sources:
 
 ## FPML personal app
 
-The desktop and mobile interface includes team previews, player forecasts and model performance. See [local setup and hosting](docs/FPML_HOSTING.md), [the implementation checks](docs/FPML_VERIFICATION.md), and [the editable FigCraft design](design/README.md).
+The desktop and mobile interface includes team previews, player forecasts, model performance, and a [decision review](docs/FPML_DECISION_POLICY.md) with close lineup calls, captain alternatives, Bench Boost estimates and a bounded two-deadline roadmap. See [local setup and hosting](docs/FPML_HOSTING.md), [the implementation checks](docs/FPML_VERIFICATION.md), and [the editable FigCraft design](design/README.md).
 
 ## 💬 Join the Community
 

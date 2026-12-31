@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Pencil, Plus, Upload, X } from 'lucide-react';
 import { Disclosure, ForecastStrip, Gain, Help, Icon, SquadRows } from './components';
 import { money, number, positionShort, sellingPrice } from './domain';
+import { LineupReview, TransferStrategy } from './DecisionReview';
 import type { Analysis, Player, Snapshot, Squad, Transfer } from './domain';
 
 export function Team({ snapshot, analysis, savedSquad, gw, onPlayer, onEdit, onRecalculate, recalcBusy, onTransfer, isPreview }: { snapshot: Snapshot; analysis: Analysis | null; savedSquad: Squad | null; gw: number; onPlayer: (id: number) => void; onEdit: () => void; onRecalculate?: () => void; recalcBusy?: boolean; onTransfer: (transfer: Transfer) => void; isPreview: boolean }) {
@@ -18,23 +19,27 @@ export function Team({ snapshot, analysis, savedSquad, gw, onPlayer, onEdit, onR
   </>;
   if (!analysis) return <section className="empty-team"><div className="empty-mark"><Plus size={30}/></div><h1>Your team, your next move.</h1><p>Add your current 15 players and bank to see your lineup and legal transfer options.</p><button className="primary" onClick={onEdit}>Set up your team</button><p className="caption">You can import your existing squad JSON in the editor.</p></section>;
   const lineup = analysis.current.lineups[String(gw)];
+  const captain = snapshot.players.find(p => p.player_code === lineup?.captain);
+  const vice = snapshot.players.find(p => p.player_code === lineup?.vice_captain);
   const best = analysis.transfers[0];
   const outgoing = best ? snapshot.players.find(p => p.player_code === best.out_player_code) : undefined;
   const incoming = best ? snapshot.players.find(p => p.player_code === best.in_player_code) : undefined;
   const caption = `${snapshot.gameweeks.length}-GW weighted XI + captain`;
   return <>
-    <header className="page-heading"><div><h1>{isPreview ? 'Team preview' : 'Your team'}</h1><p>{snapshot.season.replace('-', '/')} <span className="text-divider"/> GW{gw} projected lineup</p></div><div className="team-actions">{onRecalculate && !isPreview && <button className="secondary" disabled={recalcBusy} onClick={onRecalculate}>Recalculate team</button>}<button className="secondary" onClick={onEdit}><Icon><Pencil size={16}/></Icon>Edit team</button></div></header>
+    <header className="page-heading"><div><h1>{isPreview ? 'Team preview' : 'Your team'}</h1><p>{snapshot.season.replace('-', '/')} <span className="text-divider"/> GW{gw} projected lineup</p>{captain && vice && <p className="captain-summary"><span><b>C</b> {captain.web_name}</span><span><b>VC</b> {vice.web_name}</span></p>}</div><div className="team-actions">{onRecalculate && !isPreview && <button className="secondary" disabled={recalcBusy} onClick={onRecalculate}>Recalculate team</button>}<button className="secondary" onClick={onEdit}><Icon><Pencil size={16}/></Icon>Edit team</button></div></header>
     <div className="budget-bar"><div><span>Projected XI + captain</span><strong>{number(lineup?.points)}<small> pts</small></strong></div><div><span>Bank</span><strong>{money(analysis.budget.bank)}</strong></div><div><span>Selling value</span><strong>{money(analysis.budget.selling_value)}</strong></div><div><span>Available funds</span><strong>{money(analysis.budget.available)}</strong></div></div>
-    <div className="team-layout"><section className="lineup-section"><div className="section-heading"><h2>Starting lineup</h2><span className="caption">GW{gw} forecast</span></div><SquadRows squad={analysis.current} excluded={analysis.team.excluded_player_codes} snapshot={snapshot} gw={gw} onPlayer={onPlayer}/></section>
-      <aside className="decision-column"><section className="next-move"><div className="section-heading"><h2>Your next move</h2><span className="tag">One transfer</span></div>
+    <div className="team-layout"><section className="lineup-section"><LineupReview review={lineup?.review} snapshot={snapshot} gw={gw} captain={lineup?.captain || 0} onPlayer={onPlayer}/><div className="section-heading"><h2>Model starting lineup</h2><span className="caption">GW{gw} forecast</span></div><SquadRows squad={analysis.current} excluded={analysis.team.excluded_player_codes} snapshot={snapshot} gw={gw} onPlayer={onPlayer}/></section>
+      <aside className="decision-column"><section className="next-move"><div className="section-heading"><h2>Model’s best transfer</h2><span className="tag">One transfer</span></div>
         {analysis.hold || !best ? <><div className="hold-mark"><Check size={20}/></div><h3 className="move-title">Hold your team.</h3><p className="muted">No legal same-position transfer improves the projected XI + captain score.</p></> : <>
           <div className="transfer-pair"><div><span>Out</span><button className="text-button" onClick={() => onPlayer(best.out_player_code)}>{best.out}</button><small>{money(best.selling_price)} sell</small></div><ArrowRight size={22} aria-hidden="true"/><div><span>In</span><button className="text-button" onClick={() => onPlayer(best.in_player_code)}>{best.in}</button><small>{money(best.buy_price)} buy</small></div></div>
           {(outgoing || incoming) && <div className="transfer-forecasts">{outgoing && <div><span className="caption">Out · {outgoing.web_name}</span><ForecastStrip player={outgoing} snapshot={snapshot} gw={gw}/></div>}{incoming && <div><span className="caption">In · {incoming.web_name}</span><ForecastStrip player={incoming} snapshot={snapshot} gw={gw}/></div>}</div>}
           <div className="move-gain"><Gain value={best.weighted_gain}/><span>Weighted {snapshot.gameweeks.length}-GW XI + captain gain <Help label="transfer gain">Improvement after selecting the best legal XI and captain each week, with the forecast horizon's discount weights. This is not the incoming player's raw points.</Help></span></div>
+          {best.weekly_gains && <div className="transfer-week-gains" aria-label="Projected gain by gameweek">{snapshot.gameweeks.map(week => <div key={week}><span>GW{week}</span><strong>{number(best.weekly_gains?.[String(week)], 2)}</strong></div>)}</div>}
           <div className="bank-after"><span>Bank after</span><strong>{money(best.bank_after)}</strong></div><button className="primary full" onClick={() => onTransfer(best)}>Preview transfer<Icon><ArrowUpRight size={17}/></Icon></button>
         </>}
-        <p className="caption">Suggestions only. FPML never submits changes to FPL.</p>
+        <p className="caption">Gain before transfer hits. Check free transfers and team news; rolling can be better. FPML never submits changes to FPL.</p>
       </section>
+      <TransferStrategy analysis={analysis} gw={gw} onTransfer={onTransfer}/>
       <Disclosure title={`Transfer options (${analysis.transfers.length})`}>
         {analysis.transfers.length ? <ol className="transfer-options">{analysis.transfers.map((option, index) => <li key={`${option.out_player_code}-${option.in_player_code}`}><div className="option-heading"><span>{index + 1}</span><div><strong><button className="text-button" onClick={() => onPlayer(option.out_player_code)}>{option.out}</button> <ArrowRight size={13} aria-label="to"/> <button className="text-button" onClick={() => onPlayer(option.in_player_code)}>{option.in}</button></strong><small>{[option.out_player_code, option.in_player_code].map(code => { const p = snapshot.players.find(player => player.player_code === code); return p ? `${p.team_short_name} ${positionShort[p.position]}` : 'Unavailable'; }).join(' → ')}</small><small>Sell {money(option.selling_price)} · Buy {money(option.buy_price)} · Bank {money(option.bank_after)}</small></div><Gain value={option.weighted_gain}/></div><button className="text-button" onClick={() => onTransfer(option)}>Preview this transfer</button></li>)}</ol> : <p>No legal same-position swaps are available within your funds.</p>}
       </Disclosure>

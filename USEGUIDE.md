@@ -163,3 +163,14 @@ as -1 inside the model, alongside observed-record counts, rather than zero minut
 Live runs reject past-deadline Gameweeks, including those in the current season.
 The known copied metadata in 2025/26 GW1 is masked before building historical
 features; the underlying match results and original source files are retained.
+
+## Decision review
+
+Read the next transfer and raw XI as the model baseline. The decision review
+and strategy options help compare close starters, captain alternatives, minutes,
+funding, Bench Boost and a conditional two-deadline plan. Recalculate after late
+team news; the app does not know your chip inventory or remaining free transfers.
+See [decision review v1](docs/FPML_DECISION_POLICY.md) for the scoring rules,
+limits and frozen-deadline evaluation. Use
+`OMP_NUM_THREADS=1 python -m scripts.evaluate_decisions` to audit archived
+choices without rewriting them.
