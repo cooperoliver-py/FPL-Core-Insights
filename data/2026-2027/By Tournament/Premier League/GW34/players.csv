@@ -606,6 +606,7 @@ player_code,player_id,first_name,second_name,web_name,team_code,position
 476887,485,Dilane,Bakwa,Bakwa,17,Midfielder
 432714,486,James,McAtee,McAtee,17,Midfielder
 250199,487,Nicolás,Domínguez,Dominguez,17,Midfielder
+536108,671,Luca,Gunter,Gunter,6,Goalkeeper
 210462,488,Ibrahim,Sangaré,I.Sangaré,17,Midfielder
 204968,489,Ryan,Yates,Yates,17,Midfielder
 60689,490,Chris,Wood,Wood,17,Forward
@@ -655,7 +656,6 @@ player_code,player_id,first_name,second_name,web_name,team_code,position
 490145,528,Dane,Scarlett,Scarlett,6,Forward
 465920,578,Mykhailo,Mudryk,Mudryk,6,Midfielder
 611917,601,Luca,Williams-Barnett,Williams-Barnett,6,Midfielder
-536108,671,Luca,Gunter,Gunter,6,Goalkeeper
 496177,689,Jacob,Knightbridge,Knightbridge,6,Goalkeeper
 135720,501,Kevin,Danso,Danso,56,Defender
 498016,529,Robin,Roefs,Roefs,56,Goalkeeper
